@@ -2,7 +2,6 @@
 
 ## 🎥 The Project
 
-[![Watch the original DrWalls experiment](https://img.youtube.com/vi/OmvilFPKQLU/maxresdefault.jpg)](https://youtu.be/OmvilFPKQLU)
 
 This project started with my experiment testing Wi-Fi CSI motion sensing using an ESP32.
 
