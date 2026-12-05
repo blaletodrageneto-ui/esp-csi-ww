@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>رادار الواي فاي | esp-csi1</title>
+    <meta property="og:title" content="رادار الواي فاي | esp-csi1" />
+    <meta property="og:locale" content="ar_AR" />
+    <link rel="canonical" href="https://blaletodrageneto-ui.github.io/esp-csi1/" />
+    <meta property="og:url" content="https://blaletodrageneto-ui.github.io/esp-csi1/" />
+    <meta property="og:site_name" content="esp-csi1" />
+    <meta property="og:type" content="website" />
+
+    <link rel="stylesheet" href="/esp-csi1/assets/css/style.css?v=3085325f425aadc8124b3093213cd2da59274a05">
+    
+    <!-- مكتبة ESP Web Tools لتشغيل التثبيت المباشر من المتصفح -->
+    <script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
+
+    <style>
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
+        direction: rtl;
+        text-align: right;
+        line-height: 1.7;
+      }
+      pre, code {
+        direction: ltr;
+        text-align: left;
+      }
+      .install-box {
+        background-color: #f6f8fa;
+        border: 1px solid #d0d7de;
+        border-radius: 10px;
+        padding: 20px;
+        margin: 20px 0;
+        text-align: center;
+      }
+      esp-web-install-button {
+        --esp-tools-button-color: #0969da;
+        --esp-tools-button-text-color: #ffffff;
+        --esp-tools-button-border-radius: 6px;
+        display: inline-block;
+        margin: 10px 0;
+      }
+      .footer {
+        text-align: left;
+        direction: ltr;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container-lg px-3 my-5 markdown-body">
+      
+      <h1><a href="https://blaletodrageneto-ui.github.io/esp-csi1/">esp-csi1</a></h1>
+
+      <h1 id="project-title">رادار استشعار الحركة عبر الواي فاي (ESP-CSI)</h1>
+
+      <h2 id="the-project">📡 نبذة عن المشروع</h2>
+
+      <p>يحوّل هذا المشروع شريحة <strong>ESP32</strong> إلى مستشعر حركة ذكي يعتمد على تحليل إشارات الواي فاي المنتشرة في الغرفة عبر تقنية <strong>معلومات حالة القناة (CSI)</strong>.</p>
+
+      <p><strong>بدون كاميرات. بدون حساس حركة (PIR). وبدون أي قطع إضافية.</strong></p>
+
+      <hr />
+
+      <h2 id="install">🚀 تثبيت البرنامج على ESP32 مباشرة</h2>
+
+      <div class="install-box">
+        <p>وصّل شريحة <strong>ESP32</strong> بالكمبيوتر عبر كابل USB واضغط على زر التثبيت أدناه:</p>
+        
+        <!-- زر التثبيت المباشر عبر المتصفح (Web Serial) -->
+        <esp-web-install-button manifest="./manifest.json">
+          <button slot="activate" style="padding: 12px 24px; font-size: 16px; font-weight: bold; background-color: #0969da; color: white; border: none; border-radius: 6px; cursor: pointer;">
+            👉 تثبيت البرنامج على ESP32 الآن
+          </button>
+          <span slot="unsupported">متصفحك لا يدعم التثبيت المباشر. يرجى استخدام Google Chrome أو Microsoft Edge على الكمبيوتر.</span>
+          <span slot="not-allowed">يجب فتح الصفحة عبر رابط HTTPS آمن لتعمل ميزة التثبيت.</span>
+        </esp-web-install-button>
+
+        <p style="margin-top: 10px; font-size: 14px; color: #57606a;">
+          أو يمكنك التثبيت من الصفحة الأصلية: <a href="https://drmakerr.github.io/DrWalls/" target="_blank">صفحة التثبيت المباشر</a>
+        </p>
+      </div>
+
+      <blockquote>
+        <p><strong>ملاحظة:</strong> يتطلب التثبيت استخدام متصفح <strong>Google Chrome</strong> أو <strong>Microsoft Edge</strong> على جهاز كمبيوتر لدعم تقنية Web Serial.</p>
+      </blockquote>
+
+      <hr />
+
+      <h2 id="what-you-need">🛠️ المتطلبات</h2>
+
+      <ul>
+        <li>شريحة ESP32</li>
+        <li>كابل بيانات USB</li>
+        <li>راوتر واي فاي منزلي</li>
+        <li>متصفح Chrome أو Edge على الكمبيوتر</li>
+      </ul>
+
+      <hr />
+
+      <h2 id="how-it-works">⚙️ آلية العمل</h2>
+
+      <p>تنتقل إشارات الواي فاي في المكان بين الراوتر وشريحة ESP32. وعند مرور أي شخص في المجال، تتأثر هذه الإشارات اللاسلكية.</p>
+
+      <p>يقوم النظام بتحليل التغيرات الدقيقة في بيانات <strong>Wi-Fi Channel State Information (CSI)</strong> لتحديد ما إذا كانت هناك حركة في المكان أم لا.</p>
+
+      <hr />
+
+      <h2 id="setup">📲 خطوات الإعداد بعد التثبيت</h2>
+
+      <ol>
+        <li>ستنشئ شريحة ESP32 شبكة واي فاي مؤقتة باسم <strong><code>DrWalls-Setup</code></strong>.</li>
+        <li>اتصل بهذه الشبكة من هاتفك أو الكمبيوتر.</li>
+        <li>ستفتح صفحة الإعداد تلقائياً.</li>
+        <li>أدخل اسم شبكة الواي فاي المنزلية وكلمة المرور.</li>
+        <li>ستعيد الشريحة التشغيل وتتصل بشبكتك.</li>
+        <li>افتح الرابط التالي من أي جهاز متصل بنفس الشبكة:</li>
+      </ol>
+
+      <pre><code>http://drwalls.local</code></pre>
+
+      <p>ستظهر لك واجهة <strong>رادار CSI المباشر</strong>.</p>
+
+      <hr />
+
+      <h2 id="csi-radar">📊 واجهة الرادار</h2>
+
+      <p>تعرض واجهة الويب حالة المكان في الوقت الفعلي:</p>
+      <ul>
+        <li><strong>MOTION DETECTED</strong> (تم اكتشاف حركة)</li>
+        <li><strong>NO MOTION</strong> (لا توجد حركة)</li>
+      </ul>
+
+      <hr />
+
+      <h2 id="reset-wi-fi">🔄 إعادة ضبط الواي فاي</h2>
+
+      <p>إذا أردت ربط الشريحة بشبكة واي فاي أخرى، اضغط على زر <strong>RESET WI-FI</strong> من داخل واجهة الرادار، وستقوم الشريحة بمسح الشبكة السابقة والعودة إلى وضع الإعداد <code>DrWalls-Setup</code>.</p>
+
+      <hr />
+
+      <h2 id="build-from-source">💻 البناء من الكود المصدري</h2>
+
+      <p>المشروع مبني باستخدام بيئة التطوير الرسمية <strong>ESP-IDF</strong>:</p>
+
+      <pre><code>git clone https://github.com/blaletodrageneto-ui/esp-csi1.git
+cd esp-csi1
+
+idf.py set-target esp32
+idf.py build
+idf.py flash monitor</code></pre>
+
+      <hr />
+
+      <h2 id="author">👤 المطور</h2>
+
+      <p>تطوير وتعديل: <strong>blaletodrageneto-ui</strong></p>
+      <p>مبني على مشروع <strong>ESP-CSI</strong> من شركة Espressif ومشروع DrWalls مفتوح المصدر.</p>
+
+      <hr />
+
+      <h2 id="license">📄 الرخصة</h2>
+
+      <p>هذا المشروع مرخص بموجب رخصة <strong>Apache License 2.0</strong>.</p>
+
+      <div class="footer border-top border-gray-light mt-5 pt-3 text-right text-gray">
+        This site is open source. <a href="https://github.com/blaletodrageneto-ui/esp-csi1/edit/main/index.html">Edit this page</a>.
+      </div>
+      
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/anchor-js/4.1.0/anchor.min.js" integrity="sha256-lZaRhKri35AyJSypXXs4o6OPFTbTmUoltBbDCbdzegg=" crossorigin="anonymous"></script>
+    <script>anchors.add();</script>
+  </body>
+</html>
