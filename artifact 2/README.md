@@ -1,282 +1,125 @@
-# DrWalls
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+🎥 The Project
+This project started with my experiment testing Wi-Fi CSI motion sensing using an ESP32.
 
-    <title>esp-csi1 — كشف الحركة بالواي فاي عبر ESP32</title>
-    <meta name="description"
-          content="ثبّت مشروع esp-csi1 على شريحة ESP32 مباشرة من المتصفح. كشف الحركة عبر Wi-Fi CSI بدون كاميرات أو حساسات إضافية.">
+In the video above, I explored the technology and promised to clean up the project and release my implementation publicly.
 
-    <script
-        type="module"
-        src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module">
-    </script>
+DrWalls is that release.
 
-    <style>
-        * {
-            box-sizing: border-box;
-        }
+It turns the experiment into an easier-to-use project with browser-based installation, Wi-Fi setup, a captive portal, and a live CSI Radar interface.
 
-        body {
-            margin: 0;
-            min-height: 100vh;
-            background:
-                radial-gradient(circle at top, #202020 0%, #0b0b0b 42%, #050505 100%);
-            color: #fff;
-            font-family: "Segoe UI", Tahoma, Arial, sans-serif;
-            direction: rtl;
-            text-align: center;
-            padding: 40px 20px;
-        }
+See motion through Wi-Fi with an ESP32.
+DrWalls turns an ESP32 into a Wi-Fi motion sensor using Channel State Information (CSI).
 
-        .container {
-            width: 100%;
-            max-width: 720px;
-            margin: auto;
-            text-align: center;
-        }
+It detects changes in the Wi-Fi signal caused by movement in the environment.
 
-        .brand {
-            color: #ff8a00;
-            font-size: 14px;
-            font-weight: bold;
-            letter-spacing: 1px;
-            margin-bottom: 12px;
-        }
+No camera. No PIR sensor. No additional sensing hardware.
 
-        h1 {
-            margin: 0;
-            font-size: clamp(42px, 8vw, 68px);
-            letter-spacing: 0;
-        }
+🚀 Install DrWalls
+👉 INSTALL DRWALLS ON YOUR ESP32
+No ESP-IDF, VS Code, Python, or compilation required.
 
-        .subtitle {
-            color: #ff8a00;
-            font-size: 21px;
-            font-weight: bold;
-            margin-top: 8px;
-        }
+Just connect your ESP32 to your computer with USB and install DrWalls directly from your browser.
 
-        .description {
-            max-width: 580px;
-            margin: 24px auto 0;
-            color: #aaa;
-            font-size: 17px;
-            line-height: 1.8;
-        }
+Use Google Chrome or Microsoft Edge on desktop for Web Serial support.
 
-        .card {
-            margin-top: 38px;
-            padding: 32px;
-            background: rgba(255,255,255,0.045);
-            border: 1px solid #292929;
-            border-radius: 18px;
-        }
+What You Need
+ESP32
+USB cable
+Wi-Fi router
+Chrome or Edge on a computer
+That's it.
 
-        .card h2 {
-            margin: 0 0 8px;
-            font-size: 23px;
-        }
+How It Works
+Wi-Fi signals travel through the environment between your router and ESP32.
 
-        .card p {
-            color: #888;
-            line-height: 1.7;
-            margin-bottom: 25px;
-        }
+When a person moves through that environment, they affect the wireless signal.
 
-        esp-web-install-button {
-            display: block;
-            margin: 20px auto;
-        }
+DrWalls uses Wi-Fi Channel State Information (CSI) to analyze those changes and determine whether movement is occurring.
 
-        .requirements {
-            margin-top: 18px;
-            color: #666;
-            font-size: 12px;
-            line-height: 1.8;
-        }
+Setup
+After installing DrWalls:
 
-        .steps {
-            margin-top: 42px;
-            text-align: right;
-        }
+The ESP32 creates a Wi-Fi network called DrWalls-Setup.
+Connect to it using your phone or computer.
+The setup portal should open automatically.
+Enter your Wi-Fi credentials.
+The ESP32 restarts and connects to your Wi-Fi.
+Open:
+http://drwalls.local
+You will see the Dr. Maker CSI Radar.
 
-        .steps h2 {
-            text-align: center;
-            margin-bottom: 25px;
-        }
+CSI Radar
+The web interface displays:
 
-        .step {
-            display: flex;
-            align-items: flex-start;
-            gap: 16px;
-            margin: 18px 0;
-            padding: 18px;
-            border: 1px solid #222;
-            border-radius: 12px;
-            background: #0d0d0d;
-        }
+MOTION DETECTED
 
-        .number {
-            min-width: 34px;
-            height: 34px;
-            border-radius: 50%;
-            background: #ff8a00;
-            color: #000;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: bold;
-        }
+or
 
-        .step strong {
-            display: block;
-            margin-bottom: 5px;
-        }
+NO MOTION
 
-        .step span {
-            color: #888;
-            font-size: 14px;
-            line-height: 1.6;
-        }
+in real time.
 
-        .warning {
-            margin-top: 35px;
-            padding: 18px;
-            border: 1px solid #493119;
-            background: #171009;
-            border-radius: 12px;
-            color: #c99a64;
-            font-size: 13px;
-            line-height: 1.7;
-        }
+You can access it from another device connected to the same local network.
 
-        code {
-            color: #ff9d2e;
-            direction: ltr;
-            unicode-bidi: embed;
-        }
+Reset Wi-Fi
+If you want to connect DrWalls to another Wi-Fi network, use:
 
-        .footer {
-            margin-top: 55px;
-            color: #555;
-            font-size: 12px;
-            line-height: 1.9;
-        }
+RESET WI-FI
 
-        .footer strong {
-            color: #777;
-        }
+from the CSI Radar interface.
 
-        @media (max-width: 600px) {
-            body {
-                padding: 30px 16px;
-            }
+The ESP32 will erase the saved Wi-Fi credentials, restart, and return to DrWalls-Setup mode.
 
-            .card {
-                padding: 24px 16px;
-            }
-        }
-    </style>
-</head>
+Privacy
+Your Wi-Fi credentials are entered through the local DrWalls setup portal and stored in the ESP32's NVS storage.
 
-<body>
+No personal Wi-Fi credentials are included in this repository or in the public DrWalls firmware.
 
-<div class="container">
+Build From Source
+DrWalls is built using ESP-IDF.
 
-    <div class="brand">مشروع blaletodrageneto-ui</div>
+git clone https://github.com/drmakerr/DrWalls.git
+cd DrWalls
 
-    <h1>esp-csi1</h1>
+idf.py set-target esp32
+idf.py build
+idf.py flash monitor
+Required managed components are downloaded automatically by the ESP-IDF Component Manager.
 
-    <div class="subtitle">
-        كشف الحركة بالواي فاي عبر Wi-Fi CSI
-    </div>
+Important
+DrWalls is an experimental maker project.
 
-    <div class="description">
-        حوّل شريحة ESP32 إلى مستشعر حركة يعتمد على إشارات الواي فاي المنتشرة في المكان.
-        <br>
-        بدون كاميرا. بدون حساس حركة PIR. وبدون أي قطع استشعار إضافية.
-    </div>
+Motion-detection performance can vary depending on:
 
-    <div class="card">
-        <h2>تثبيت esp-csi1</h2>
+ESP32 placement
+Router placement
+Distance
+Room layout
+Walls and objects
+Wi-Fi interference
+Surrounding movement
+Experiment with the ESP32 and router positions for the best results.
 
-        <p>
-            وصّل شريحة ESP32 بالكمبيوتر عبر كابل USB وثبّت البرنامج
-            مباشرة من المتصفح.
-        </p>
+Project Origin
+DrWalls is based on and extends Espressif's ESP-CSI wifi_sensing_demo.
 
-        <esp-web-install-button manifest="manifest.json">
-        </esp-web-install-button>
+DrWalls adds an end-user workflow including:
 
-        <div class="requirements">
-            يتطلب شريحة ESP32 متوافقة ومتصفحاً يدعم Web Serial مثل Google Chrome أو Microsoft Edge على الكمبيوتر.
-        </div>
-    </div>
+Browser-based firmware installation
+First-time Wi-Fi provisioning
+Captive setup portal
+Local CSI Radar web interface
+drwalls.local mDNS access
+Wi-Fi reset functionality
+Mobile-friendly motion visualization
+ESP-CSI and the original Wi-Fi sensing implementation are developed by Espressif Systems.
 
-    <div class="steps">
+Author
+Created by Dr. Maker.
 
-        <h2>بعد التثبيت</h2>
+Made with Love <3 for all makers.
 
-        <div class="step">
-            <div class="number">1</div>
-            <div>
-                <strong>الاتصال بشبكة الإعداد</strong>
-                <span>
-                    بعد التثبيت، تنشئ شريحة ESP32 شبكة واي فاي مؤقتة خاصة بها.
-                </span>
-            </div>
-        </div>
+License
+DrWalls is released under the Apache License 2.0.
 
-        <div class="step">
-            <div class="number">2</div>
-            <div>
-                <strong>إعداد الواي فاي</strong>
-                <span>
-                    ستفتح صفحة الإعداد تلقائياً؛ اختر شبكة الواي فاي المنزلية وأدخل كلمة المرور.
-                </span>
-            </div>
-        </div>
-
-        <div class="step">
-            <div class="number">3</div>
-            <div>
-                <strong>فتح رادار CSI</strong>
-                <span>
-                    بعد الاتصال بالشبكة، افتح
-                    <code>http://drwalls.local</code>
-                    من أي جهاز متصل على نفس الشبكة.
-                </span>
-            </div>
-        </div>
-
-        <div class="step">
-            <div class="number">4</div>
-            <div>
-                <strong>تحرّك واختبر</strong>
-                <span>
-                    يحلّل النظام التغيرات في بيانات Wi-Fi CSI ويعرض حالة رصد الحركة مباشرة.
-                </span>
-            </div>
-        </div>
-
-    </div>
-
-    <div class="warning">
-        هذا المشروع تجريبي لصنّاع المحتوى والتقنية. قد تختلف دقة كشف الحركة حسب مكان وضع ESP32 وموقع الراوتر وتصميم الغرفة والتداخلات اللاسلكية والبيئة المحيطة.
-    </div>
-
-    <div class="footer">
-        صُنع بحب لصنّاع المشاريع التقنية
-        <br>
-        <strong>blaletodrageneto-ui</strong>
-        <br><br>
-        مبني على تقنية Espressif ESP-CSI.
-    </div>
-
-</div>
-
-</body>
-</html>
+Original Espressif source files retain their respective copyright and SPDX license notices.
